@@ -13,6 +13,12 @@ Un petit logiciel natif pour Windows pour compléter un contrat, un formulaire o
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599C)
 ![Licence](https://img.shields.io/badge/licence-MIT-38a169)
 
+<br />
+
+[![Télécharger Encre pour Windows](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Encre%200.1.0%20pour%20Windows-2D68DC?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Masafir/Encre/releases/download/v0.1.0/Encre-0.1.0-Setup.exe)
+
+<sub>Installateur, 2,4 Mo · [Version portable (zip)](https://github.com/Masafir/Encre/releases/download/v0.1.0/Encre-0.1.0-x64.zip) · [Toutes les versions](https://github.com/Masafir/Encre/releases)</sub>
+
 </div>
 
 ---
