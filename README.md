@@ -37,7 +37,9 @@ C++20, Win32, Direct2D et DirectWrite. Le rendu des pages passe par le moteur PD
 
 ## Installer
 
-Téléchargez `Encre-0.1.0-x64.zip` depuis la page [Releases](https://github.com/Masafir/Encre/releases), décompressez-le et lancez `Encre.exe` : il n'y a rien à installer. Pour ouvrir vos PDF avec Encre, faites un clic droit sur un PDF, puis « Ouvrir avec » et « Choisir une autre application ». Vous pouvez aussi glisser un PDF sur la fenêtre.
+Téléchargez **`Encre-0.1.0-Setup.exe`** depuis la page [Releases](https://github.com/Masafir/Encre/releases) et lancez-le. L'installation se fait dans votre compte Windows, sans droits administrateur. Elle ajoute Encre au menu Démarrer et propose **« Remplir avec Encre »** au clic droit sur un PDF, ainsi que dans « Ouvrir avec ». Votre lecteur PDF par défaut n'est pas modifié. On désinstalle Encre depuis Paramètres > Applications.
+
+Vous préférez une version portable ? Prenez `Encre-0.1.0-x64.zip`, décompressez-le et lancez `Encre.exe`.
 
 ## Outils
 
@@ -84,7 +86,7 @@ Prérequis : Visual Studio Build Tools 2022 ou plus récent, avec le composant C
 .\build.ps1
 ```
 
-L'exécutable est produit dans `dist\Encre.exe`, avec le runtime MSVC lié statiquement (`/MT`). L'icône se régénère avec `python tools\make_icon.py` (Pillow requis). Les réglages et les signatures mémorisées sont stockés dans `%APPDATA%\Encre\`.
+L'exécutable est produit dans `dist\Encre.exe`, avec le runtime MSVC lié statiquement (`/MT`). Pour produire l'installateur et l'archive portable dans `dist\`, lancez `.\packaging\build-release.ps1`. Il faut [Inno Setup 6](https://jrsoftware.org/isinfo.php). L'icône se régénère avec `python tools\make_icon.py` (Pillow requis). Les réglages et les signatures mémorisées sont stockés dans `%APPDATA%\Encre\`.
 
 Deux outils de test en console sont compilés avec `cmake --build build --config Release` :
 
