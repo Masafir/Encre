@@ -8,16 +8,16 @@
 
 Un petit logiciel natif pour Windows pour compléter un contrat, un formulaire ou un rapport en PDF. Vous pouvez écrire n'importe où, cocher les cases, signer et parapher, puis enregistrer. Tout se fait hors ligne.
 
-![Version](https://img.shields.io/badge/version-0.1.0-648cff)
+![Version](https://img.shields.io/badge/version-1.0.0-648cff)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D4)
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599C)
 ![Licence](https://img.shields.io/badge/licence-MIT-38a169)
 
 <br />
 
-[![Télécharger Encre pour Windows](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Encre%200.1.0%20pour%20Windows-2D68DC?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Masafir/Encre/releases/download/v0.1.0/Encre-0.1.0-Setup.exe)
+[![Télécharger Encre pour Windows](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Encre%201.0.0%20pour%20Windows-2D68DC?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Masafir/Encre/releases/download/v1.0.0/Encre-1.0.0-Setup.exe)
 
-<sub>Installateur, 2,4 Mo · [Version portable (zip)](https://github.com/Masafir/Encre/releases/download/v0.1.0/Encre-0.1.0-x64.zip) · [Toutes les versions](https://github.com/Masafir/Encre/releases)</sub>
+<sub>Installateur, 2,4 Mo · [Version portable (zip)](https://github.com/Masafir/Encre/releases/download/v1.0.0/Encre-1.0.0-x64.zip) · [Toutes les versions](https://github.com/Masafir/Encre/releases)</sub>
 
 </div>
 
@@ -43,9 +43,9 @@ C++20, Win32, Direct2D et DirectWrite. Le rendu des pages passe par le moteur PD
 
 ## Installer
 
-Téléchargez **`Encre-0.1.0-Setup.exe`** depuis la page [Releases](https://github.com/Masafir/Encre/releases) et lancez-le. L'installation se fait dans votre compte Windows, sans droits administrateur. Elle ajoute Encre au menu Démarrer et propose **« Remplir avec Encre »** au clic droit sur un PDF, ainsi que dans « Ouvrir avec ». Votre lecteur PDF par défaut n'est pas modifié. On désinstalle Encre depuis Paramètres > Applications.
+Téléchargez **`Encre-1.0.0-Setup.exe`** depuis la page [Releases](https://github.com/Masafir/Encre/releases) et lancez-le. L'installation se fait dans votre compte Windows, sans droits administrateur. Elle ajoute Encre au menu Démarrer et propose **« Remplir avec Encre »** au clic droit sur un PDF, ainsi que dans « Ouvrir avec ». Votre lecteur PDF par défaut n'est pas modifié. On désinstalle Encre depuis Paramètres > Applications.
 
-Vous préférez une version portable ? Prenez `Encre-0.1.0-x64.zip`, décompressez-le et lancez `Encre.exe`.
+Vous préférez une version portable ? Prenez `Encre-1.0.0-x64.zip`, décompressez-le et lancez `Encre.exe`.
 
 ## Outils
 
