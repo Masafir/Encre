@@ -1,49 +1,77 @@
 """Génère assets/encre.png et assets/encre.ico (Pillow requis)."""
 import io
+import math
 import struct
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-S = 1024
+K = 16  # dessin sur une grille de 64, comme les icônes de Kif-Kif, P'tit Bac et Vélin
+S = 64 * K
 root = Path(__file__).resolve().parent.parent / "assets"
 root.mkdir(exist_ok=True)
 
-# Dégradé diagonal bleu -> sarcelle : même famille que Nid, Mue et Plume.
-grad = Image.new("RGBA", (S, S))
-a, b = (45, 104, 220), (20, 160, 150)
-px = grad.load()
-for y in range(S):
-    for x in range(S):
-        t = (x + y) / (2 * S)
-        px[x, y] = tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)) + (255,)
-mask = Image.new("L", (S, S), 0)
-ImageDraw.Draw(mask).rounded_rectangle((40, 40, S - 40, S - 40), radius=230, fill=255)
-icon = Image.new("RGBA", (S, S))
-icon.paste(grad, (0, 0), mask)
+CREAM, INK, WHITE, WOOD = (255, 244, 224), (42, 24, 64), (255, 255, 255), (222, 146, 84)
+RED, YELLOW, GREEN, BLUE, VIOLET = (239, 91, 76), (255, 192, 70), (28, 168, 143), (74, 120, 238), (106, 61, 232)
 
-d = ImageDraw.Draw(icon)
-white = (255, 255, 255, 255)
-soft = (255, 255, 255, 150)
-ink = (24, 70, 170, 255)
-# Une feuille remplie : lignes de texte, une case cochée, une signature.
-L, T, R, B = 250, 175, 774, 850
-d.rounded_rectangle((L, T, R, B), radius=56, fill=white)
-for i, w in enumerate((380, 300, 340)):
-    y = 285 + i * 78
-    d.rounded_rectangle((330, y, 330 + w, y + 30), radius=15, fill=(205, 220, 240, 255))
-# Case cochée
-d.rounded_rectangle((330, 535, 420, 625), radius=18, outline=ink, width=18)
-d.line((345, 580, 372, 610, 440, 520), fill=ink, width=28, joint="curve")
-d.rounded_rectangle((460, 562, 690, 592), radius=15, fill=(205, 220, 240, 255))
-# Signature
-import math
-pts = []
-for i in range(60):
-    u = i / 59
-    x = 330 + u * 370
-    y = 745 + math.sin(u * 11) * 42 * (1.05 - u * 0.7)
-    pts.append((x, y))
-d.line(pts, fill=ink, width=20, joint="curve")
+
+def turn(points, angle, cx=32, cy=32):
+    a = math.radians(angle)
+    return [(cx + (x - cx) * math.cos(a) - (y - cy) * math.sin(a), cy + (x - cx) * math.sin(a) + (y - cy) * math.cos(a)) for x, y in points]
+
+
+def arc(cx, cy, r, a, b, n=40):
+    return [(cx + r * math.cos(math.radians(a + (b - a) * i / n)), cy + r * math.sin(math.radians(a + (b - a) * i / n))) for i in range(n + 1)]
+
+
+def rect(x, y, w, h, r):
+    return (arc(x + w - r, y + r, r, -90, 0, 10) + arc(x + w - r, y + h - r, r, 0, 90, 10) + arc(x + r, y + h - r, r, 90, 180, 10)
+            + arc(x + r, y + r, r, 180, 270, 10))
+
+
+def curve(*p, n=30):
+    """Courbe de Bézier cubique."""
+    return [tuple(sum(c * q[k] for c, q in zip(((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3), p)) for k in (0, 1))
+            for t in (i / n for i in range(n + 1))]
+
+
+def stroke(d, points, width, color=INK):
+    p = [(x * K, y * K) for x, y in points]
+    r = width * K / 2
+    d.line(p, fill=color, width=round(width * K))
+    for x, y in p:
+        d.ellipse((x - r, y - r, x + r, y + r), fill=color)
+
+
+def shape(d, points, fill, width=4):
+    d.polygon([(x * K, y * K) for x, y in points], fill=fill)
+    if width:
+        stroke(d, points + points[:1], width)
+
+
+def draw(small):
+    """Une feuille cochée, et le stylo qui vient de la remplir."""
+    icon = Image.new("RGBA", (S, S))
+    d = ImageDraw.Draw(icon)
+    d.rounded_rectangle((0, 0, S - 1, S - 1), radius=14 * K, fill=CREAM)
+    if small:
+        shape(d, rect(11, 7, 42, 50, 6), WHITE, 5)
+        stroke(d, [(21, 33), (29, 42), (43, 22)], 8, BLUE)
+        return icon
+    a = -7
+    shape(d, turn(rect(13, 10, 31, 43, 5.5), a), WHITE)
+    stroke(d, turn([(20, 21), (24, 25.5), (31, 16.5)], a), 4.2, BLUE)
+    for x, y in ((37, 33), (29, 40)):
+        stroke(d, turn([(20.5, y), (x, y)], a), 2.8, (190, 178, 205))
+    pen = 38  # le stylo, dessiné debout puis incliné
+    c = (46, 34)
+    shape(d, turn([(41.5, 42), (50.5, 42), (46, 52)], pen, *c), CREAM)
+    shape(d, turn(rect(41.5, 15, 9, 27, 2.5), pen, *c), RED)
+    stroke(d, turn([(42, 22), (50, 22)], pen, *c), 3)
+    stroke(d, turn([(46, 50), (46, 51.5)], pen, *c), 3.6)
+    return icon
+
+
+icon, small = draw(False), draw(True)
 icon.resize((256, 256), Image.LANCZOS).save(root / "encre.png")
 
 
@@ -70,7 +98,7 @@ def dib(img):
 sizes = [16, 20, 24, 32, 40, 48, 64, 96, 256]
 entries = []
 for s in sizes:
-    img = icon.resize((s, s), Image.LANCZOS)
+    img = (small if s <= 24 else icon).resize((s, s), Image.LANCZOS)
     if s == 256:
         buf = io.BytesIO()
         img.save(buf, "PNG")
