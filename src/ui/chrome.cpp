@@ -921,6 +921,10 @@ void PaintOverlay() {
         AddHit(card, Action::None);
         Text(L"Raccourcis et astuces", app->big.Get(), Rect(x + 28, y + 18, x + w - 60, y + 56), t.ink);
         IconButton(x + w - 50, y + 18, 32, kClose, Action::HelpClose, -1, L"Fermer (Échap)");
+        const wchar_t* update = L"Rechercher une mise à jour";
+        const float uw = TextWidth(app->button.Get(), update) + 28;
+        Button(x + w - 62 - uw, y + 18, 32, update, Action::Update, -1, false, 0, true,
+               L"Version " ENCRE_VERSION L". Encre ne va sur Internet que si vous cliquez ici");
         struct Row {
             const wchar_t* key;
             const wchar_t* what;

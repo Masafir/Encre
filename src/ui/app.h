@@ -124,6 +124,7 @@ enum class Action {
     PwOk,
     PwCancel,
     HelpClose,
+    Update,
     Backdrop,
 };
 

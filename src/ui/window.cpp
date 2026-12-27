@@ -10,6 +10,7 @@
 
 #include "core/text.h"
 #include "ui/app.h"
+#include "ui/update.h"
 
 namespace encre::ui {
 
@@ -336,6 +337,13 @@ void DoAction(const Hit& h) {
         break;
     case Action::PwCancel:
         SubmitPassword(false);
+        break;
+    case Action::Update:
+        if (update::Check(app->hwnd, {L"Encre", L"Encre", ENCRE_VERSION}) && ConfirmDiscard()) {
+            update::InstallOnExit();
+            SaveWindowPlacement();
+            DestroyWindow(app->hwnd);
+        }
         break;
     case Action::HelpClose:
         app->overlay = Overlay::None;

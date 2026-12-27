@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(Encre VERSION 1.0.0 LANGUAGES CXX RC)
+project(Encre VERSION 1.1.0 LANGUAGES CXX RC)
 if(NOT WIN32 OR NOT MSVC)
   message(FATAL_ERROR "Windows et MSVC sont requis")
 endif()
@@ -37,13 +37,15 @@ add_executable(Encre WIN32
   src/ui/signature.cpp
   src/ui/actions.cpp
   src/ui/window.cpp
+  src/ui/update.cpp
   "${CMAKE_CURRENT_BINARY_DIR}/generated/encre.rc"
   app.manifest
 )
 target_compile_options(Encre PRIVATE ${OPTS})
-target_link_libraries(Encre PRIVATE encre_core)
+target_compile_definitions(Encre PRIVATE ENCRE_VERSION=L"${PROJECT_VERSION}")
+target_link_libraries(Encre PRIVATE encre_core delayimp)
 target_link_options(Encre PRIVATE $<$<CONFIG:Release>:/LTCG> /MANIFEST:EMBED
-  /MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/app.manifest)
+  /MANIFESTINPUT:${CMAKE_CURRENT_SOURCE_DIR}/app.manifest /DELAYLOAD:winhttp.dll /DELAYLOAD:bcrypt.dll)
 
 # Tests (console) : structure de PDF réels et export de bout en bout.
 add_executable(pdf_probe tests/pdf_probe.cpp)

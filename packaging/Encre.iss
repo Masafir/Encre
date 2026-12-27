@@ -3,7 +3,7 @@
   #define SourceRoot AddBackslash(SourcePath) + ".."
 #endif
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.1.0"
 #endif
 #ifndef ExePath
   #define ExePath SourceRoot + "\dist\Encre.exe"
@@ -60,7 +60,7 @@ Source: "{#SourceRoot}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{userprograms}\Encre"; Filename: "{app}\Encre.exe"
-Name: "{userdesktop}\Encre"; Filename: "{app}\Encre.exe"; Tasks: desktopicon
+Name: "{userdesktop}\Encre"; Filename: "{app}\Encre.exe"; Tasks: desktopicon; Check: Fresh
 
 [Registry]
 ; Type de fichier « Document PDF (Encre) », proposé dans « Ouvrir avec » sans remplacer le lecteur PDF par défaut.
@@ -78,3 +78,16 @@ Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\Encre\co
 
 [Run]
 Filename: "{app}\Encre.exe"; Description: "Lancer Encre"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Encre.exe"; Flags: nowait skipifnotsilent; Check: Updating
+
+[Code]
+// Mise à jour lancée depuis l'application : elle se rouvre ensuite, et les choix faits depuis (raccourci, démarrage) sont gardés.
+function Updating(): Boolean;
+begin
+  Result := ExpandConstant('{param:relaunch|0}') = '1';
+end;
+
+function Fresh(): Boolean;
+begin
+  Result := not Updating();
+end;

@@ -4,6 +4,7 @@
 #include <shellapi.h>
 
 #include "ui/app.h"
+#include "ui/update.h"
 
 // Encre.exe [fichier.pdf]
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
@@ -13,6 +14,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     std::wstring file = argc > 1 ? argv[1] : L"";
     LocalFree(argv);
     int code = encre::ui::Run(file);
+    update::LaunchInstaller();
     CoUninitialize();
     return code;
 }
