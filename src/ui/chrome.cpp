@@ -9,11 +9,12 @@
 
 #include "core/text.h"
 #include "ui/app.h"
+#include "ui/update.h"
 
 namespace encre::ui {
 namespace {
 
-constexpr wchar_t kOpen = 0xE8E5, kSave = 0xE74E, kUndo = 0xE7A7, kRedo = 0xE7A6, kHelp = 0xE897, kDelete = 0xE74D,
+constexpr wchar_t kOpen = 0xE8E5, kSave = 0xE74E, kUndo = 0xE7A7, kRedo = 0xE7A6, kMore = 0xE712, kDownload = 0xE896, kDelete = 0xE74D,
                   kCopy = 0xE8C8, kAdd = 0xE710, kRemove = 0xE738, kLeft = 0xE76B, kRight = 0xE76C, kDown = 0xE70D,
                   kClose = 0xE711, kAlignL = 0xE8E4, kAlignC = 0xE8E3, kAlignR = 0xE8E2, kPanel = 0xE8A0,
                   kDoc = 0xE8A5, kPages = 0xE7C3, kMagnet = 0xE71A, kFit = 0xE9A6, kCheck = 0xE73E, kInfo = 0xE946,
@@ -80,13 +81,14 @@ void PaintTopBar(float w) {
     // Droite : actions sur le fichier
     float x = w - 14;
     float y = (kTopH - 36) / 2;
-    float bw = TextWidth(app->button.Get(), L"Enregistrer") + 52;
-    x -= bw;
-    Button(x, y, 36, L"Enregistrer", Action::Save, -1, true, kSave, app->hasDoc, L"Enregistrer le PDF rempli (Ctrl+S)");
-    x -= 8 + TextWidth(app->button.Get(), L"Ouvrir") + 52;
-    Button(x, y, 36, L"Ouvrir", Action::Open, -1, false, kOpen, true, L"Ouvrir un PDF (Ctrl+O)");
+    const bool narrow = w < 1180; // icônes seules, pour laisser la place aux outils
+    const wchar_t *save = narrow ? L"" : L"Enregistrer", *open = narrow ? L"" : L"Ouvrir";
+    x -= narrow ? 36 : TextWidth(app->button.Get(), save) + 52;
+    Button(x, y, 36, save, Action::Save, -1, true, kSave, app->hasDoc, L"Enregistrer le PDF rempli (Ctrl+S)");
+    x -= 8 + (narrow ? 36 : TextWidth(app->button.Get(), open) + 52);
+    Button(x, y, 36, open, Action::Open, -1, false, kOpen, true, L"Ouvrir un PDF (Ctrl+O)");
     x -= 44;
-    IconButton(x, y, 36, kHelp, Action::Help, -1, L"Raccourcis et astuces (F1)");
+    IconButton(x, y, 36, kMore, Action::More, -1, L"Aide et mises à jour");
     x -= 40;
     IconButton(x, y, 36, kPanel, Action::TogglePanel, -1, L"Afficher ou masquer la liste des éléments (F4)",
                app->settings.panel);
@@ -94,6 +96,11 @@ void PaintTopBar(float w) {
     IconButton(x, y, 36, kRedo, Action::Redo, -1, L"Rétablir (Ctrl+Y)", false, app->doc.CanRedo());
     x -= 38;
     IconButton(x, y, 36, kUndo, Action::Undo, -1, L"Annuler (Ctrl+Z)", false, app->doc.CanUndo());
+    if (const std::wstring version = update::Available(); !version.empty()) {
+        const std::wstring full = L"Mise à jour " + version, label = w < 1300 ? L"" : full;
+        x -= 12 + (label.empty() ? 36 : TextWidth(app->button.Get(), label) + 52);
+        Button(x, y, 36, label, Action::Update, -1, false, kDownload, true, L"Installer la version " + version, true);
+    }
     float rightLimit = x - 12;
 
     // Outils
@@ -921,10 +928,6 @@ void PaintOverlay() {
         AddHit(card, Action::None);
         Text(L"Raccourcis et astuces", app->big.Get(), Rect(x + 28, y + 18, x + w - 60, y + 56), t.ink);
         IconButton(x + w - 50, y + 18, 32, kClose, Action::HelpClose, -1, L"Fermer (Échap)");
-        const wchar_t* update = L"Rechercher une mise à jour";
-        const float uw = TextWidth(app->button.Get(), update) + 28;
-        Button(x + w - 62 - uw, y + 18, 32, update, Action::Update, -1, false, 0, true,
-               L"Version " ENCRE_VERSION L". Encre ne va sur Internet que si vous cliquez ici");
         struct Row {
             const wchar_t* key;
             const wchar_t* what;

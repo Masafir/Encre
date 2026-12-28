@@ -21,6 +21,7 @@ namespace encre::ui {
 using Microsoft::WRL::ComPtr;
 
 constexpr UINT WM_PAGE_READY = WM_APP + 1;
+constexpr UINT WM_NEW_VERSION = WM_APP + 2; // une nouvelle version est peut-être connue
 constexpr UINT_PTR kCaretTimer = 1, kTooltipTimer = 2, kToastTimer = 3, kAutoScrollTimer = 4;
 
 // Hauteurs et largeurs de l'interface (DIP).
@@ -125,6 +126,7 @@ enum class Action {
     PwCancel,
     HelpClose,
     Update,
+    More,
     Backdrop,
 };
 

@@ -8,16 +8,16 @@
 
 A small native Windows app for completing a contract, form or report in PDF. Write anywhere, tick boxes, sign and initial, then save. Everything happens offline.
 
-![Version](https://img.shields.io/badge/version-1.1.0-648cff)
+![Version](https://img.shields.io/badge/version-1.2.0-648cff)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D4)
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599C)
 ![License](https://img.shields.io/badge/license-MIT-38a169)
 
 <br />
 
-[![Download Encre for Windows](https://img.shields.io/badge/Download-Encre%201.1.0%20for%20Windows-2D68DC?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Masafir/Encre/releases/download/v1.1.0/Encre-1.1.0-Setup.exe)
+[![Download Encre for Windows](https://img.shields.io/badge/Download-Encre%201.2.0%20for%20Windows-2D68DC?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Masafir/Encre/releases/download/v1.2.0/Encre-1.2.0-Setup.exe)
 
-<sub>Installer, 2.4 MB · [Portable version (zip)](https://github.com/Masafir/Encre/releases/download/v1.1.0/Encre-1.1.0-x64.zip) · [All versions](https://github.com/Masafir/Encre/releases)</sub>
+<sub>Installer, 2.4 MB · [Portable version (zip)](https://github.com/Masafir/Encre/releases/download/v1.2.0/Encre-1.2.0-x64.zip) · [All versions](https://github.com/Masafir/Encre/releases)</sub>
 
 <sub>The interface is in French for now.</sub>
 
@@ -41,15 +41,15 @@ Encre is made for **completing** a document:
 
 The original file is **never modified**. Encre saves a copy and adds your items through an incremental update: the original text stays text, sharp and selectable. Added text is vectorized, so it looks the same on any computer, and it stays selectable and searchable thanks to an invisible layer. If you reopen in Encre a PDF it has filled in, **everything you added can be edited again**.
 
-C++20, Win32, Direct2D and DirectWrite. Pages are rendered by the PDF engine built into Windows. Encre needs no .NET, Electron or browser runtime, and does not connect to any online service, except GitHub when you ask it to check for updates.
+C++20, Win32, Direct2D and DirectWrite. Pages are rendered by the PDF engine built into Windows. Encre needs no .NET, Electron or browser runtime, and does not connect to any online service, except GitHub once a day to look for a new version (you can turn this off).
 
 ## Install
 
-Download **`Encre-1.1.0-Setup.exe`** from the [Releases](https://github.com/Masafir/Encre/releases) page and run it. It installs into your Windows account, without administrator rights. It adds Encre to the Start menu and offers **“Remplir avec Encre”** (fill in with Encre) when you right-click a PDF, as well as in “Open with”. Your default PDF reader is not changed. Uninstall Encre from Settings > Apps.
+Download **`Encre-1.2.0-Setup.exe`** from the [Releases](https://github.com/Masafir/Encre/releases) page and run it. It installs into your Windows account, without administrator rights. It adds Encre to the Start menu and offers **“Remplir avec Encre”** (fill in with Encre) when you right-click a PDF, as well as in “Open with”. Your default PDF reader is not changed. Uninstall Encre from Settings > Apps.
 
-Prefer a portable version? Get `Encre-1.1.0-x64.zip`, unzip it and run `Encre.exe`.
+Prefer a portable version? Get `Encre-1.2.0-x64.zip`, unzip it and run `Encre.exe`.
 
-**Updates:** in the help window (`F1`), click **“Rechercher une mise à jour”** (check for updates). Encre asks GitHub for the latest version, then downloads it, checks its SHA-256 and installs it if you agree. It never checks on its own.
+**Updates:** once a day, Encre asks GitHub for the number of the latest version. If there is a new one, a **“Mise à jour”** (update) button appears at the top of the window: one click downloads it, checks its SHA-256 and installs it. Nothing about you or your files is sent, and nothing is downloaded without a click. To turn the daily check off, untick **“Vérifier les mises à jour une fois par jour”** in the ⋯ menu.
 
 ## Tools
 

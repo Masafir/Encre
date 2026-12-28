@@ -138,6 +138,35 @@ void NextEmptyField() {
     }
 }
 
+constexpr update::Product kProduct{L"Encre", L"Encre", ENCRE_VERSION};
+
+void SearchUpdate() {
+    if (update::Check(app->hwnd, kProduct) && ConfirmDiscard()) {
+        update::InstallOnExit();
+        SaveWindowPlacement();
+        DestroyWindow(app->hwnd);
+    }
+}
+
+void MoreMenu() {
+    HMENU menu = CreatePopupMenu();
+    AppendMenuW(menu, MF_STRING, 1, L"Raccourcis et astuces\tF1");
+    AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
+    update::AddToMenu(menu, 2, 3, kProduct);
+    AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
+    AppendMenuW(menu, MF_STRING | MF_GRAYED, 4, L"Encre " ENCRE_VERSION);
+    POINT p;
+    GetCursorPos(&p);
+    const int pick = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTALIGN, p.x, p.y, 0, app->hwnd, nullptr);
+    DestroyMenu(menu);
+    if (pick == 1)
+        app->overlay = Overlay::Help;
+    else if (pick == 2)
+        SearchUpdate();
+    else if (pick == 3)
+        update::SetDaily(kProduct, !update::Daily(kProduct));
+}
+
 void DoAction(const Hit& h) {
     switch (h.action) {
     case Action::Tool:
@@ -339,11 +368,10 @@ void DoAction(const Hit& h) {
         SubmitPassword(false);
         break;
     case Action::Update:
-        if (update::Check(app->hwnd, {L"Encre", L"Encre", ENCRE_VERSION}) && ConfirmDiscard()) {
-            update::InstallOnExit();
-            SaveWindowPlacement();
-            DestroyWindow(app->hwnd);
-        }
+        SearchUpdate();
+        break;
+    case Action::More:
+        MoreMenu();
         break;
     case Action::HelpClose:
         app->overlay = Overlay::None;
@@ -1151,7 +1179,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         return 0;
     case WM_GETMINMAXINFO: {
         auto* mm = reinterpret_cast<MINMAXINFO*>(lp);
-        mm->ptMinTrackSize = {LONG(Px(900)), LONG(Px(560))};
+        mm->ptMinTrackSize = {LONG(Px(1040)), LONG(Px(560))};
         return 0;
     }
     case WM_DPICHANGED: {
@@ -1171,6 +1199,9 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     case WM_THEMECHANGED:
         ApplyTheme();
         ApplyDarkTitle();
+        Invalidate();
+        return 0;
+    case WM_NEW_VERSION:
         Invalidate();
         return 0;
     case WM_PAGE_READY:
@@ -1482,6 +1513,7 @@ int Run(const std::wstring& file) {
     app->view.SetNotify(hwnd, WM_PAGE_READY);
     ShowWindow(hwnd, app->settings.maximized ? SW_SHOWMAXIMIZED : SW_SHOWNORMAL);
     UpdateWindow(hwnd);
+    update::Watch(hwnd, WM_NEW_VERSION, kProduct);
     ComputeLayout();
     if (!file.empty())
         OpenPath(file);

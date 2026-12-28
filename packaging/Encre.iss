@@ -3,7 +3,7 @@
   #define SourceRoot AddBackslash(SourcePath) + ".."
 #endif
 #ifndef AppVersion
-  #define AppVersion "1.1.0"
+  #define AppVersion "1.2.0"
 #endif
 #ifndef ExePath
   #define ExePath SourceRoot + "\dist\Encre.exe"
@@ -63,6 +63,10 @@ Name: "{userprograms}\Encre"; Filename: "{app}\Encre.exe"
 Name: "{userdesktop}\Encre"; Filename: "{app}\Encre.exe"; Tasks: desktopicon; Check: Fresh
 
 [Registry]
+; Date de la dernière recherche de mise à jour, écrite par l'application.
+Root: HKCU; Subkey: "Software\Masafir"; Flags: dontcreatekey uninsdeletekeyifempty
+Root: HKCU; Subkey: "Software\Masafir\Updates"; Flags: dontcreatekey uninsdeletekeyifempty
+Root: HKCU; Subkey: "Software\Masafir\Updates\Encre"; Flags: dontcreatekey uninsdeletekey
 ; Type de fichier « Document PDF (Encre) », proposé dans « Ouvrir avec » sans remplacer le lecteur PDF par défaut.
 Root: HKCU; Subkey: "Software\Classes\Encre.PDF"; ValueType: string; ValueData: "Document PDF"; Tasks: openwith; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\Encre.PDF\DefaultIcon"; ValueType: string; ValueData: """{app}\Encre.exe"",0"; Tasks: openwith
