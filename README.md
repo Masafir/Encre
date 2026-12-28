@@ -8,16 +8,16 @@
 
 A small native Windows app for completing a contract, form or report in PDF. Write anywhere, tick boxes, sign and initial, then save. Everything happens offline.
 
-![Version](https://img.shields.io/badge/version-1.2.0-648cff)
+![Version](https://img.shields.io/badge/version-1.2.1-648cff)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D4)
 ![C++](https://img.shields.io/badge/C%2B%2B-20-00599C)
 ![License](https://img.shields.io/badge/license-MIT-38a169)
 
 <br />
 
-[![Download Encre for Windows](https://img.shields.io/badge/Download-Encre%201.2.0%20for%20Windows-2D68DC?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Masafir/Encre/releases/download/v1.2.0/Encre-1.2.0-Setup.exe)
+[![Download Encre for Windows](https://img.shields.io/badge/Download-Encre%201.2.1%20for%20Windows-2D68DC?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Masafir/Encre/releases/download/v1.2.1/Encre-1.2.1-Setup.exe)
 
-<sub>Installer, 2.4 MB · [Portable version (zip)](https://github.com/Masafir/Encre/releases/download/v1.2.0/Encre-1.2.0-x64.zip) · [All versions](https://github.com/Masafir/Encre/releases)</sub>
+<sub>Installer, 2.4 MB · [Portable version (zip)](https://github.com/Masafir/Encre/releases/download/v1.2.1/Encre-1.2.1-x64.zip) · [All versions](https://github.com/Masafir/Encre/releases)</sub>
 
 <sub>The interface is in French for now.</sub>
 
@@ -45,9 +45,9 @@ C++20, Win32, Direct2D and DirectWrite. Pages are rendered by the PDF engine bui
 
 ## Install
 
-Download **`Encre-1.2.0-Setup.exe`** from the [Releases](https://github.com/Masafir/Encre/releases) page and run it. It installs into your Windows account, without administrator rights. It adds Encre to the Start menu and offers **“Remplir avec Encre”** (fill in with Encre) when you right-click a PDF, as well as in “Open with”. Your default PDF reader is not changed. Uninstall Encre from Settings > Apps.
+Download **`Encre-1.2.1-Setup.exe`** from the [Releases](https://github.com/Masafir/Encre/releases) page and run it. It installs into your Windows account, without administrator rights. It adds Encre to the Start menu and offers **“Remplir avec Encre”** (fill in with Encre) when you right-click a PDF, as well as in “Open with”. Your default PDF reader is not changed. Uninstall Encre from Settings > Apps.
 
-Prefer a portable version? Get `Encre-1.2.0-x64.zip`, unzip it and run `Encre.exe`.
+Prefer a portable version? Get `Encre-1.2.1-x64.zip`, unzip it and run `Encre.exe`.
 
 **Updates:** once a day, Encre asks GitHub for the number of the latest version. If there is a new one, a **“Mise à jour”** (update) button appears at the top of the window: one click downloads it, checks its SHA-256 and installs it. Nothing about you or your files is sent, and nothing is downloaded without a click. To turn the daily check off, untick **“Vérifier les mises à jour une fois par jour”** in the ⋯ menu.
 
